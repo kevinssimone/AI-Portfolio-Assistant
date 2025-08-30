@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Simone - UX Designer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4a90a4 0%, #5cb85c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            height: 90vh;
+            max-height: 700px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c5f70, #4a90a4);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1em;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.5;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        .message.assistant {
+            background: #f1f3f4;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #4a90a4, #5cb85c);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .project-card {
+            background: #e8f4f8;
+            border-left: 4px solid #4a90a4;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .project-title {
+            font-weight: bold;
+            color: #2c5f70;
+            margin-bottom: 4px;
+        }
+
+        .project-impact {
+            color: #5cb85c;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #4a90a4;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin: 2px;
+        }
+
+        .personality-trait {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 8px 12px;
+            margin: 6px 0;
+            border-radius: 6px;
+            font-style: italic;
+        }
+
+        .suggestions {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            background: #f8f9fa;
+        }
+
+        .suggestions h3 {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .suggestion-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #555;
+        }
+
+        .suggestion-btn:hover {
+            background: linear-gradient(135deg, #4a90a4, #5cb85c);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #4a90a4;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #4a90a4, #5cb85c);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(74, 144, 164, 0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            background: #f1f3f4;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            max-width: 85%;
+            align-self: flex-start;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-message {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                height: 95vh;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .messages {
+                padding: 15px;
+            }
+
+            .suggestion-buttons {
+                justify-content: center;
+            }
+
+            .suggestion-btn {
+                font-size: 0.8em;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kevin Simone</h1>
+            <p>UX Researcher & Strategic Design Thinker</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="welcome-message">
+                    🔍 Hey there! I'm Kevin's AI assistant. I love talking about his research approach, strategic thinking, and how he uncovers insights that drive great design decisions. What would you like to explore?
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <h3>Popular questions:</h3>
+                <div class="suggestion-buttons">
+                    <button class="suggestion-btn" onclick="askQuestion('What kind of research roles is Kevin looking for?')">Research Career Goals</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Tell me about Kevin\\'s research methodology')">Research Approach</button>
+                    <button class="suggestion-btn" onclick="askQuestion('How does Kevin think strategically about research?')">Strategic Thinking</button>
+                    <button class="suggestion-btn" onclick="askQuestion('What makes Kevin creative as a researcher?')">Creative Research</button>
+                    <button class="suggestion-btn" onclick="askQuestion('Show me Kevin\\'s research impact')">Research Impact</button>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <input 
+                        type="text" 
+                        class="input-field" 
+                        id="userInput" 
+                        placeholder="Ask me about Kevin's experience, projects, or what he's like to work with..."
+                        onkeypress="handleKeyPress(event)"
+                    >
+                    <button class="send-btn" onclick="sendMessage()" id="sendBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Knowledge base about Kevin
+        const knowledgeBase = {
+            projects: {
+                escape_room: {
+                    name: "RAANAP Audio Escape Room",
+                    impact: "85,000+ listeners",
+                    challenge: "Converting visual experience to audio-only format",
+                    research_approach: "Deep ethnographic analysis - listened to 40+ episodes, mapping audience language patterns and engagement triggers",
+                    outcome: "Created navigation system more efficient than industry standards"
+                },
+                sunlife: {
+                    name: "SunLife Financial Behavioral Study",
+                    impact: "Shaped product strategy for major financial institution",
+                    challenge: "Understanding why young Canadians don't invest despite knowing they should",
+                    research_approach: "Multi-round interview strategy with indirect questioning techniques",
+                    outcome: "15+ interviews revealed competing priorities and educational gaps"
+                },
+                accessibility: {
+                    name: "Read the Room Accessibility Research",
+                    impact: "Addresses systemic barriers in physical spaces",
+                    challenge: "Understanding how design choices exclude people with disabilities",
+                    outcome: "AR tool concept that makes invisible barriers visible to designers"
+                },
+                fantasy_sports: {
+                    name: "Fantasy Sports Comparative Usability Study",
+                    impact: "Systematic UX evaluation with actionable recommendations",
+                    challenge: "Understanding why fantasy sports platforms fail newcomers",
+                    research_approach: "Within-subject design, task-based testing, error pattern analysis"
+                }
+            },
+            skills: {
+                research: ["user interviews", "usability testing", "ethnographic research", "behavioral analysis", "A/B testing"],
+                design: ["Figma", "prototyping", "wireframing", "design systems", "interaction design"],
+                business: ["strategic thinking", "stakeholder management", "data visualization", "project management"]
+            },
+            personality: [
+                "Enthusiastic learner who gets energized by complex problems",
+                "Collaborative team player with sports background",
+                "Curious researcher who loves understanding people's worlds",
+                "Strategic thinker who connects insights to business impact"
+            ]
+        };
+
+        // Response templates
+        const responses = {
+            career: `Kevin is passionate about UX Research roles where he can dive deep into user behavior and drive strategic decisions! 🎯
+
+<div class="project-card">
+<div class="project-title">Research Career Focus</div>
+<div class="project-impact">Seeking generative research roles that shape product strategy</div>
+</div>
+
+**What Kevin's Looking For:**
+• UX Researcher positions focusing on behavioral insights
+• Strategic research roles that influence product direction
+• Cross-functional collaboration with product and business teams
+• Opportunities to conduct mixed-methods research
+
+<div class="personality-trait">
+Kevin believes great research starts with genuine curiosity about people's worlds. He combines structured methodology with creative exploration to uncover insights others miss.
+</div>
+
+**His Research Philosophy:**
+Kevin doesn't just validate designs - he uncovers the underlying behavioral patterns that drive strategic product decisions. His game design background gives him unique insights into user motivation and engagement systems.
+
+Want to know about specific research methodologies he uses?`,
+
+            methodology: `Kevin's research methodology combines rigor with creativity - here's how he approaches different challenges:
+
+<strong>🎯 Multi-Round Interview Strategy (SunLife Project):</strong>
+<div class="project-card">
+<div class="project-title">${knowledgeBase.projects.sunlife.name}</div>
+<div class="project-impact">Research Approach: ${knowledgeBase.projects.sunlife.research_approach}</div>
+</div>
+
+**Round 1:** Broad behavioral mapping - understanding current financial behaviors
+**Round 2:** Targeted hypothesis validation - diving deeper into emerging patterns
+**Creative Technique:** Indirect questioning like "If you won $50,000, what would you do?" to reveal authentic priorities
+
+<strong>🔬 Systematic Experimental Design:</strong>
+<div class="project-card">
+<div class="project-title">${knowledgeBase.projects.fantasy_sports.name}</div>
+<div class="project-impact">Method: ${knowledgeBase.projects.fantasy_sports.research_approach}</div>
+</div>
+
+Kevin used within-subject design with randomized order to control for learning effects, measuring both success rates and time-on-task.
+
+<div class="personality-trait">
+Kevin's research reveals the "why" behind user behaviors, not just the "what." His findings reshape product strategy by uncovering underlying motivations.
+</div>
+
+**Kevin's Research Philosophy:**
+• **Deep Contextual Immersion** - Go beyond surface questions to understand user worlds
+• **Mixed Methods** - Combine quantitative rigor with qualitative depth
+• **Creative Techniques** - Use indirect methods to reveal authentic behaviors
+• **Strategic Synthesis** - Always connect findings to business impact
+
+Want to see how he translates research findings into strategic recommendations?`,
+
+            strategic: `Kevin thinks strategically about research - he doesn't just collect data, he uncovers insights that reshape business strategy:
+
+<strong>💡 Strategic Research Impact:</strong>
+• **SunLife Project:** Research findings shaped entire app architecture and influenced executive strategy
+• **Process Innovation:** Created navigation systems that outperformed industry standards
+• **Behavioral Insights:** Revealed that user problems weren't what stakeholders assumed
+
+<strong>🎯 Systems-Level Thinking:</strong>
+<div class="project-card">
+<div class="project-title">Accessibility Research Discovery</div>
+<div class="project-impact">Key Finding: "Invisible" design choices systematically exclude users with disabilities</div>
+</div>
+
+Kevin identified that exclusion happens through unconscious design decisions, not just obvious barriers - leading to comprehensive framework for inclusive design.
+
+<strong>📊 Research-to-Business Translation:</strong>
+Kevin excels at connecting user insights to business outcomes:
+• **Financial Behavior Study:** Discovered avoidance wasn't about money - it was about competing priorities and educational gaps
+• **Platform Analysis:** Identified that user failures weren't about domain knowledge - they were about information architecture
+• **Engagement Research:** Found that authentic community context drives user behavior more than features
+
+<div class="personality-trait">
+Kevin doesn't just find problems - he uncovers root causes and provides strategic solutions that address systemic issues.
+</div>
+
+**Cross-Functional Influence:**
+His research influences product roadmaps, content strategy, accessibility standards, and training programs. Kevin bridges the gap between user needs and business strategy.
+
+Want to know more about his specific research methods?`,
+
+            creative: `Kevin's most innovative research project shows how he approaches challenges creatively! 🎧
+
+<div class="project-card">
+<div class="project-title">${knowledgeBase.projects.escape_room.name}</div>
+<div class="project-impact">Research Impact: ${knowledgeBase.projects.escape_room.impact}</div>
+</div>
+
+**The Research Challenge:**
+How do you convert an inherently visual experience to audio-only format? Most would say impossible.
+
+**Kevin's Creative Approach:**
+${knowledgeBase.projects.escape_room.research_approach}
+
+This is pure Kevin - he didn't just interview hosts or survey listeners. He conducted ethnographic research, immersing himself in the community to understand their language, humor, and engagement patterns.
+
+<div class="personality-trait">
+Kevin has this rare ability to immerse himself completely in user contexts. He doesn't just study users - he temporarily becomes part of their world to understand it from the inside.
+</div>
+
+**The Strategic Insight:**
+Kevin discovered the podcast's charm wasn't just content - it was authentic reactions and shared community references. His solution had to preserve that authenticity while guiding the experience.
+
+**Research Impact:**
+${knowledgeBase.projects.escape_room.outcome} - the hosts interacted exactly as his research predicted!
+
+**What Makes This Creative:**
+• **Deep Context Analysis** - 40+ episodes of content analysis
+• **Behavioral Prediction** - Research accurately predicted user interactions
+• **Innovation** - Created new research methods for audio-only experiences
+• **Systems Thinking** - Connected community context to engagement patterns
+
+Want to hear about his traditional research methodologies?`,
+
+            impact: `Kevin's research creates measurable business impact - here are the results:
+
+<strong>💰 Strategic Business Impact:</strong>
+• **SunLife Project:** Research findings shaped app architecture, presented to executive design team
+• **Audience Reach:** Escape room research reached 85,000+ listeners, became highlight episode
+• **Process Improvement:** Provided actionable recommendations for improving user success rates
+
+<strong>🎯 Specific Research Outcomes:</strong>
+
+**Behavioral Insights That Changed Strategy:**
+<div class="project-card">
+<div class="project-title">SunLife Financial Discovery</div>
+<div class="project-impact">Key Finding: Financial avoidance isn't about money - it's about competing priorities and educational gaps</div>
+</div>
+
+This insight completely redirected product strategy from "make investing easier" to "provide education and show immediate value."
+
+**Systems-Level Understanding:**
+<div class="project-card">
+<div class="project-title">Accessibility Research</div>
+<div class="project-impact">Key Finding: Exclusion happens through "invisible" design choices, not just obvious barriers</div>
+</div>
+
+Kevin identified systematic exclusion patterns, leading to comprehensive framework for inclusive design.
+
+<div class="personality-trait">
+Kevin's research creates lasting impact because he focuses on understanding fundamental user behaviors and motivations, not just surface preferences.
+</div>
+
+**Cross-Functional Influence:**
+His research has influenced:
+• Product roadmap decisions (SunLife)
+• Content strategy (podcast project)
+• Accessibility standards (Read the Room)
+• Training programs (CRA experience)
+
+**Long-term Research Value:**
+Kevin's insights inform product strategy, not just immediate design decisions. His findings help teams understand the "why" behind user behaviors.
+
+Want to know more about his research methodologies?`,
+
+            personality: `Kevin is honestly a joy to work with! Here's what makes him special:
+
+<div class="personality-trait">
+🔥 <strong>Enthusiastic:</strong> Kevin approaches every project with genuine excitement - it's infectious! He describes feeling "full" when he can dig into complex problems.
+</div>
+
+<div class="personality-trait">
+🤝 <strong>Collaborative:</strong> Sports background taught him teamwork. He loves bridging different perspectives - design, tech, business.
+</div>
+
+<div class="personality-trait">
+🧠 <strong>Curious:</strong> Kevin's favorite part of UX is stepping into other people's worlds. He's interviewed everyone from marine biologists to vintage motorcycle riders!
+</div>
+
+<div class="personality-trait">
+👂 <strong>Empathetic:</strong> He genuinely enjoys the detective work of understanding why people behave the way they do.
+</div>
+
+**What Colleagues Say:**
+Kevin tends to work beyond his job description. At EatSleepRIDE, he was trusted with global campaigns. At CRA, he became the go-to expert for new software.
+
+<div class="personality-trait">
+Kevin actively seeks feedback and isn't afraid to iterate. He values learning over being right the first time.
+</div>
+
+**Resilience & Character:**
+Kevin spent a year providing elder care while staying current with UX trends. That takes real character and shows his ability to balance priorities while maintaining professional growth.
+
+**Team Impact:**
+The kind of person who makes everyone around him better through his enthusiasm, curiosity, and collaborative spirit.
+
+Want to know more about his research approach or specific projects?`,
+
+            default: `Great question! I'd love to tell you more about Kevin. Here are some areas I can dive into:
+
+**🔬 Research Expertise**
+• Creative research methodologies and behavioral insights
+• Strategic research impact and business outcomes  
+• Mixed-methods research capabilities
+• User behavior pattern recognition
+
+**🎯 Career & Projects**
+• UX Research career goals and philosophy
+• Specific project examples and their impact
+• Cross-functional collaboration experience
+• Strategic thinking about research's business value
+
+**💡 What Makes Kevin Unique**
+• Game design perspective on user motivation
+• Deep contextual immersion in research
+• Creative problem-solving approaches
+• Translation of insights into business strategy
+
+Feel free to ask about any specific aspect of Kevin's background, research methods, projects, or what he'd be like to work with!`
+        };
+
+        function addMessage(content, isUser = false) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+            messageDiv.innerHTML = content;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function generateResponse(question) {
+            const q = question.toLowerCase();
+            
+            if (q.includes('research') && (q.includes('methodology') || q.includes('approach') || q.includes('method'))) {
+                return responses.methodology;
+            }
+            else if (q.includes('creative') || q.includes('innovative') || q.includes('escape room')) {
+                return responses.creative;
+            }
+            else if (q.includes('strategic') || q.includes('business') || q.includes('strategy')) {
+                return responses.strategic;
+            }
+            else if (q.includes('impact') || q.includes('result') || q.includes('outcome')) {
+                return responses.impact;
+            }
+            else if (q.includes('career') || q.includes('role') || q.includes('job') || q.includes('looking for')) {
+                return responses.career;
+            }
+            else if (q.includes('personality') || q.includes('like to work') || q.includes('person') || q.includes('kevin like')) {
+                return responses.personality;
+            }
+            else if (q.includes('project') || q.includes('sunlife') || q.includes('accessibility')) {
+                return responses.impact;
+            }
+            else {
+                return responses.default;
+            }
+        }
+
+        function askQuestion(question) {
+            addMessage(question, true);
+            
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                const response = generateResponse(question);
+                addMessage(response);
+            }, 1500);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                askQuestion(message);
+                input.value = '';
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('userInput').focus();
+        });
+    </script>
+</body>
+</html>
